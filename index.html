@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Qatar CV Pro | Professional CV Writing</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Tajawal:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: #F7F4EE; color: #1a2340; font-family: 'Inter','Tajawal',sans-serif; min-height: 100vh; }
+body.ar { font-family: 'Tajawal','Inter',sans-serif; direction: rtl; }
+
+.lang-bar { background: #1a2340; display: flex; justify-content: flex-end; padding: 8px 20px; }
+.lang-btn { background: none; border: 1px solid rgba(255,255,255,0.4); color: #fff; padding: 4px 16px; border-radius: 20px; cursor: pointer; font-size: 13px; font-family: 'Tajawal',sans-serif; transition: all 0.2s; }
+.lang-btn:hover { background: rgba(255,255,255,0.15); }
+
+.hero { background: #F7F4EE; text-align: center; padding: 36px 24px 28px; max-width: 680px; margin: 0 auto; }
+.trust-badge { display: inline-flex; align-items: center; gap: 8px; border: 1px solid #C9A84C; border-radius: 30px; padding: 6px 18px; font-size: 13px; color: #7a6020; background: #fff; margin-bottom: 20px; font-weight: 500; }
+.hero h1 { font-family: 'Playfair Display',serif; font-size: clamp(26px,6vw,44px); font-weight: 900; color: #1a2340; line-height: 1.15; margin-bottom: 18px; }
+body.ar .hero h1 { font-family: 'Tajawal',serif; }
+.hero-checks { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-bottom: 24px; }
+.hero-check { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; }
+.tick { width: 22px; height: 22px; background: #C9A84C; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 11px; flex-shrink: 0; }
+.btn-wa { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; max-width: 420px; margin: 0 auto 12px; background: linear-gradient(135deg,#C9A84C,#a8852e); color: #fff; font-size: 17px; font-weight: 700; padding: 15px 24px; border-radius: 12px; text-decoration: none; transition: all 0.3s; box-shadow: 0 4px 20px rgba(201,168,76,0.35); }
+.btn-wa:hover { transform: translateY(-2px); }
+.btn-sample { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; max-width: 420px; margin: 0 auto; background: #fff; color: #1a2340; font-size: 15px; font-weight: 600; padding: 13px 24px; border-radius: 12px; text-decoration: none; border: 1.5px solid #ddd; transition: all 0.2s; }
+.btn-sample:hover { border-color: #C9A84C; }
+
+.section-divider { display: flex; align-items: center; gap: 16px; max-width: 680px; margin: 32px auto 0; padding: 0 20px; }
+.section-divider::before,.section-divider::after { content:''; flex:1; height:1px; background:#C9A84C; }
+.section-divider span { font-size: 19px; font-weight: 700; color: #1a2340; white-space: nowrap; }
+
+.pricing-section { max-width: 720px; margin: 24px auto 0; padding: 0 16px; }
+.pricing-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-bottom: 16px; }
+@media(max-width:580px){ .pricing-grid { grid-template-columns: 1fr; } }
+.price-card { background: #fff; border-radius: 16px; padding: 22px 16px; border: 1.5px solid #e8e0d0; position: relative; text-align: center; transition: box-shadow 0.2s; }
+.price-card:hover { box-shadow: 0 6px 24px rgba(0,0,0,0.09); }
+.price-card.popular { background: #FFF9EE; border-color: #C9A84C; box-shadow: 0 4px 20px rgba(201,168,76,0.2); }
+.popular-tag { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); background: #c0392b; color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 1px; padding: 4px 14px; border-radius: 20px; white-space: nowrap; }
+.card-icon { width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; margin: 0 auto 12px; background: #f0ece4; }
+.price-card.popular .card-icon { background: #C9A84C; }
+.card-name { font-size: 16px; font-weight: 700; color: #1a2340; margin-bottom: 2px; }
+.card-sub { font-size: 11px; color: #C9A84C; font-weight: 600; margin-bottom: 6px; }
+.card-price { font-size: 36px; font-weight: 900; color: #c0392b; line-height: 1; }
+.card-price span { font-size: 15px; font-weight: 600; color: #888; }
+.card-tag { display: inline-block; background: #f0ece4; border-radius: 20px; font-size: 11px; color: #7a6020; padding: 4px 10px; margin: 8px 0 12px; }
+.price-card.popular .card-tag { background: #c0392b; color: #fff; }
+.card-divider { height: 1px; background: #e8e0d0; margin-bottom: 12px; }
+.card-features { list-style: none; text-align: left; }
+body.ar .card-features { text-align: right; }
+.card-features li { display: flex; align-items: center; gap: 7px; font-size: 13px; color: #333; margin-bottom: 7px; }
+.ck { color: #C9A84C; font-weight: 700; font-size: 14px; }
+
+.addons-card { background: #fff; border-radius: 16px; padding: 20px 20px; border: 1.5px solid #e8e0d0; margin-bottom: 14px; }
+.addons-title { text-align: center; font-size: 16px; font-weight: 700; color: #1a2340; margin-bottom: 16px; }
+.addons-grid { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+.addon-item { display: flex; align-items: center; gap: 7px; font-size: 14px; color: #333; font-weight: 500; }
+.addon-price { color: #c0392b; font-weight: 700; }
+
+.guarantee-bar { background: #e8f5e9; border-radius: 12px; padding: 13px 18px; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 14px; font-weight: 600; color: #2e7d32; margin-bottom: 16px; flex-wrap: wrap; text-align: center; }
+
+.bottom-cta { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+@media(max-width:460px){ .bottom-cta { grid-template-columns: 1fr; } }
+.btn-green { display: flex; align-items: center; justify-content: center; gap: 8px; background: #25D366; color: #fff; font-size: 15px; font-weight: 700; padding: 14px 16px; border-radius: 12px; text-decoration: none; transition: all 0.2s; box-shadow: 0 4px 14px rgba(37,211,102,0.3); }
+.btn-green:hover { background: #1ebd5a; }
+.btn-form { display: flex; align-items: center; justify-content: center; gap: 8px; background: #fff; color: #1a2340; font-size: 15px; font-weight: 700; padding: 14px 16px; border-radius: 12px; text-decoration: none; border: 1.5px solid #ddd; transition: all 0.2s; }
+.btn-form:hover { border-color: #1a2340; }
+
+.footer-info { text-align: center; font-size: 13px; color: #888; padding: 10px 0 30px; display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+
+.wa-float { position: fixed; bottom: 22px; right: 22px; z-index: 999; width: 54px; height: 54px; background: #25D366; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 18px rgba(37,211,102,0.5); text-decoration: none; animation: waPulse 2.5s ease infinite; }
+body.ar .wa-float { right: auto; left: 22px; }
+.wa-float svg { width: 26px; height: 26px; fill: white; }
+@keyframes waPulse { 0%,100%{box-shadow:0 4px 18px rgba(37,211,102,0.5);}50%{box-shadow:0 4px 32px rgba(37,211,102,0.8);} }
+
+.payment-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; padding-bottom: 80px; }
+@media(max-width:400px){ .payment-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<div class="lang-bar">
+  <button class="lang-btn" id="langToggle" onclick="toggleLang()">العربية</button>
+</div>
+
+<a href="https://wa.me/97450354114" target="_blank" class="wa-float">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<div class="hero">
+  <div class="trust-badge">⭐ <span id="trustText">Trusted by Job Seekers in Qatar</span> 🇶🇦</div>
+  <h1 id="heroTitle">Professional CV Writing<br/>(English & Arabic) in Qatar</h1>
+  <div class="hero-checks">
+    <div class="hero-check"><div class="tick">✓</div><span id="hc1">Job-Winning CVs</span></div>
+    <div class="hero-check"><div class="tick">✓</div><span id="hc2">Fast Delivery</span></div>
+    <div class="hero-check"><div class="tick">✓</div><span id="hc3">ATS-Friendly Format</span></div>
+  </div>
+  <a href="https://wa.me/97450354114?text=Hello%2C%20I%20want%20to%20order%20a%20CV" target="_blank" class="btn-wa">
+    <svg width="21" height="21" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    <span id="btnWaText">Order Now on WhatsApp</span>
+  </a>
+  <a href="https://wa.me/97450354114?text=Hello%2C%20can%20I%20see%20a%20CV%20sample%3F" target="_blank" class="btn-sample">
+    📄 <span id="btnSampleText">Download CV Sample</span>
+  </a>
+</div>
+
+<div class="section-divider">
+  <span>💰 <span id="pricingHeading">Pricing</span></span>
+</div>
+
+<div class="pricing-section">
+  <div class="pricing-grid">
+    <div class="price-card">
+      <div class="card-icon">📄</div>
+      <div class="card-name" id="p1name">Basic CV</div>
+      <div class="card-price">25 <span>QAR</span></div>
+      <div class="card-tag" id="p1tag">Good for quick job applications</div>
+      <div class="card-divider"></div>
+      <ul class="card-features">
+        <li><span class="ck">✓</span><span id="p1f1">Clean format</span></li>
+        <li><span class="ck">✓</span><span id="p1f2">24h Delivery</span></li>
+      </ul>
+    </div>
+    <div class="price-card popular">
+      <div class="popular-tag" id="popularTag">🔥 MOST POPULAR</div>
+      <div class="card-icon">⭐</div>
+      <div class="card-name" id="p2name">Professional CV</div>
+      <div class="card-price">50 <span>QAR</span></div>
+      <div class="card-tag" id="p2tag">Best value for job success</div>
+      <div class="card-divider"></div>
+      <ul class="card-features">
+        <li><span class="ck">✓</span><span id="p2f1">Improved wording</span></li>
+        <li><span class="ck">✓</span><span id="p2f2">Professional layout</span></li>
+        <li><span class="ck">✓</span><span id="p2f3">ATS-friendly</span></li>
+      </ul>
+    </div>
+    <div class="price-card">
+      <div class="card-icon" style="background:#1a2340;">💎</div>
+      <div class="card-name" id="p3name">Premium</div>
+      <div class="card-sub" id="p3sub">CV + Cover Letter</div>
+      <div class="card-price">90 <span>QAR</span></div>
+      <div class="card-tag" id="p3tag">For serious job seekers</div>
+      <div class="card-divider"></div>
+      <ul class="card-features">
+        <li><span class="ck">✓</span><span id="p3f1">Professional CV</span></li>
+        <li><span class="ck">✓</span><span id="p3f2">Custom cover letter</span></li>
+        <li><span class="ck">✓</span><span id="p3f3">Priority support</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="addons-card">
+    <div class="addons-title">➕ <span id="addonsTitle">Optional Add-Ons</span></div>
+    <div class="addons-grid">
+      <div class="addon-item">🌐 <span id="ao1">Arabic Translation</span> <span class="addon-price">+15 QAR</span></div>
+      <div class="addon-item">📷 <span id="ao2">Photo Formatting</span> <span class="addon-price">+10 QAR</span></div>
+      <div class="addon-item">⚡ <span id="ao3">Express Delivery</span> <span class="addon-price">+10–20 QAR</span></div>
+    </div>
+  </div>
+
+  <div class="guarantee-bar">
+    ✅ <span id="guaranteeText">100% Satisfaction Guarantee · Custom-made for Qatar Job Market 🇶🇦</span>
+  </div>
+
+  <div class="bottom-cta">
+    <a href="https://wa.me/97450354114?text=Hello%2C%20I%20want%20to%20order%20a%20CV" target="_blank" class="btn-green">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      <span id="btnChat">Chat on WhatsApp</span>
+    </a>
+    <a href="https://wa.me/97450354114?text=Hello%2C%20I%20want%20to%20fill%20an%20order%20form" target="_blank" class="btn-form">
+      📋 <span id="btnFormText">Fill Order Form</span>
+    </a>
+  </div>
+
+  <div class="footer-info">
+    <span>🕐 <span id="footerDelivery">Delivery: 24 Hours</span></span>
+    <span>🌐 <span id="footerLang">Languages: English 🇬🇧 | Arabic 🇸🇦</span></span>
+  </div>
+</div>
+
+<div class="section-divider" style="margin-top:4px;">
+  <span>💳 <span id="payHeading">Payment Methods</span></span>
+</div>
+<div class="pricing-section">
+  <div class="payment-grid">
+    <div class="price-card" style="text-align:center;">
+      <div style="font-size:34px;margin-bottom:10px;">📱</div>
+      <div class="card-name" id="pay1">Ooredoo Money</div>
+      <div class="card-tag" style="margin-top:8px;" id="pay1num">+974 50 354 114</div>
+    </div>
+    <div class="price-card" style="text-align:center;">
+      <div style="font-size:34px;margin-bottom:10px;">🏦</div>
+      <div class="card-name" id="pay2">Bank Transfer</div>
+      <div class="card-tag" style="margin-top:8px;" id="pay2detail">Details via WhatsApp</div>
+    </div>
+  </div>
+</div>
+
+<script>
+let lang='en';
+const t={
+  en:{langBtn:'العربية',trustText:'Trusted by Job Seekers in Qatar',heroTitle:'Professional CV Writing<br/>(English & Arabic) in Qatar',hc1:'Job-Winning CVs',hc2:'Fast Delivery',hc3:'ATS-Friendly Format',btnWaText:'Order Now on WhatsApp',btnSampleText:'Download CV Sample',pricingHeading:'Pricing',p1name:'Basic CV',p1tag:'Good for quick job applications',p1f1:'Clean format',p1f2:'24h Delivery',p2name:'Professional CV',p2tag:'Best value for job success',popularTag:'🔥 MOST POPULAR',p2f1:'Improved wording',p2f2:'Professional layout',p2f3:'ATS-friendly',p3name:'Premium',p3sub:'CV + Cover Letter',p3tag:'For serious job seekers',p3f1:'Professional CV',p3f2:'Custom cover letter',p3f3:'Priority support',addonsTitle:'Optional Add-Ons',ao1:'Arabic Translation',ao2:'Photo Formatting',ao3:'Express Delivery',guaranteeText:'100% Satisfaction Guarantee · Custom-made for Qatar Job Market 🇶🇦',btnChat:'Chat on WhatsApp',btnFormText:'Fill Order Form',footerDelivery:'Delivery: 24 Hours',footerLang:'Languages: English 🇬🇧 | Arabic 🇸🇦',payHeading:'Payment Methods',pay1:'Ooredoo Money',pay1num:'+974 50 354 114',pay2:'Bank Transfer',pay2detail:'Details via WhatsApp'},
+  ar:{langBtn:'English',trustText:'موثوق به من الباحثين عن عمل في قطر',heroTitle:'كتابة السيرة الذاتية الاحترافية<br/>(إنجليزي وعربي) في قطر',hc1:'سيرة ذاتية رابحة',hc2:'تسليم سريع',hc3:'تنسيق متوافق مع ATS',btnWaText:'اطلب الآن عبر واتساب',btnSampleText:'تحميل نموذج سيرة ذاتية',pricingHeading:'الأسعار',p1name:'سيرة أساسية',p1tag:'مناسب للتقديم السريع',p1f1:'تنسيق نظيف',p1f2:'تسليم 24 ساعة',p2name:'سيرة احترافية',p2tag:'أفضل قيمة لنجاح التوظيف',popularTag:'🔥 الأكثر طلباً',p2f1:'صياغة محسّنة',p2f2:'تخطيط احترافي',p2f3:'متوافق مع ATS',p3name:'بريميوم',p3sub:'سيرة + خطاب تقديم',p3tag:'للباحثين الجادين',p3f1:'سيرة ذاتية احترافية',p3f2:'خطاب تقديم مخصص',p3f3:'دعم أولوي',addonsTitle:'إضافات اختيارية',ao1:'ترجمة عربية',ao2:'تنسيق الصورة',ao3:'تسليم سريع',guaranteeText:'ضمان الرضا 100% · مصمم لسوق العمل القطري 🇶🇦',btnChat:'تحدث معنا على واتساب',btnFormText:'تعبئة نموذج الطلب',footerDelivery:'التسليم: 24 ساعة',footerLang:'اللغات: إنجليزي 🇬🇧 | عربي 🇸🇦',payHeading:'طرق الدفع',pay1:'أوريدو موني',pay1num:'+974 50 354 114',pay2:'تحويل بنكي',pay2detail:'التفاصيل عبر واتساب'}
+};
+function toggleLang(){
+  lang=lang==='en'?'ar':'en';
+  const d=document.documentElement,b=document.body;
+  if(lang==='ar'){d.setAttribute('dir','rtl');d.setAttribute('lang','ar');b.classList.add('ar');}
+  else{d.setAttribute('dir','ltr');d.setAttribute('lang','en');b.classList.remove('ar');}
+  const tr=t[lang];
+  document.getElementById('langToggle').textContent=tr.langBtn;
+  Object.keys(tr).filter(k=>k!=='langBtn').forEach(id=>{
+    const el=document.getElementById(id);
+    if(el){if(id==='heroTitle')el.innerHTML=tr[id];else el.textContent=tr[id];}
+  });
+}
+</script>
+</body>
+</html>
